@@ -1,0 +1,1602 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f4f4;
+  color: #333;
+}
+.container, .wrapper, .section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/*---------------------- Header ----------------------*/
+header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  padding: 0.5rem 99px;
+  background-color: #2563ebe6;
+  color: white;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 30px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  margin-right: auto;
+}
+
+/*---------------------- Top Bar ----------------------*/
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background-color: #2563ebe6;
+  gap: 1rem;
+}
+
+.header-top h1 {
+  margin: 0 650px 0 160px;
+  font-size: 1.8rem;
+  white-space: nowrap;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/*---------------------- Language Switcher ----------------------*/
+.language-switcher select {
+  padding: 2px;
+  border-radius: 14px;
+  margin-right: 10px;
+}
+
+/*---------------------- Navigation ----------------------*/
+.main-nav {
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+  padding: 16px;
+  border-radius: 18px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.nav-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 24px;
+}
+.nav-menu li a {
+  position: relative;
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+.nav-menu li a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #007bff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-menu li a:hover,
+.nav-menu li.active a {
+  color: #007bff;
+  font-weight: 600;
+}
+
+.nav-menu li a:hover::after,
+.nav-menu li.active a::after {
+  transform: scaleX(1);
+}
+/*---------------------- Search ----------------------*/
+.search-form {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+}
+
+.search-form input[type="text"] {
+  padding: 7px 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.search-form button {
+  padding: 6px 12px;
+  margin-left: 2px;
+  background: #ffc107;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/*---------------------- Support Ticket ----------------------*/
+.support-ticket button,
+#open-ticket-btn {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: red;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+/*---------------------- Ticket Form Panel ----------------------*/
+.ticket-form-panel {
+  position: fixed;
+  bottom: -100%;
+  right: 20px;
+  width: 320px;
+  background-color: #fff;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  transition: bottom 0.4s ease-in-out;
+  z-index: 1000;
+}
+.ticket-form-panel.open {
+  bottom: 80px;
+}
+
+.ticket-form h3 {
+  margin-top: 0;
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.ticket-form label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.ticket-form input[type="text"],
+.ticket-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.form-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-actions button {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.form-actions button[type="submit"] {
+  background-color: #2563eb;
+  color: white;
+}
+
+.form-actions button[type="button"] {
+  background-color: #ccc;
+  color: #333;
+}
+
+/*---------------------- Chatbot Panel ----------------------*/
+.chatbot-panel {
+  position: fixed;
+  bottom: -100%;
+  right: 20px;
+  width: 320px;
+  background: #fff;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+  transition: bottom 0.4s ease-in-out;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatbot-panel.open {
+  bottom: 100px;
+}
+
+.chat-header {
+  padding: 12px;
+  background-color: white;
+  color: #2563eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.chat-input {
+  display: flex;
+  padding: 12px;
+  border-top: 1px solid #ccc;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.chat-input button {
+  margin-left: 8px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/*---------------------- User Auth ----------------------*/
+.user-auth {
+  margin-left: 10px;
+}
+
+.user-auth .login-btn-modal {
+  height: 35px;
+  padding: 0 20px;
+  background-color: #ffc107;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.user-auth .login-btn-modal:hover {
+  background: #0623FA;
+  font-size: 12px;
+}
+
+/*------------------------------------ Search Container -------------------------*/
+.search-container {
+  max-width: 100%;
+  margin: 0 auto 0.5rem;
+  font-size: 12px;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.search-results.hidden {
+  display: none;
+}
+
+.search-results.visible {
+  display: block;
+}
+
+/* 🔍 Hotel Search Form */
+.hotel-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* 🔹 Top Row: City + Dates */
+.top-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.125rem;
+  margin-bottom: 0.25rem;
+}
+
+/* 🔸 Preferences Grid: Room Filters */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.1rem;
+}
+
+.form-grid > .form-group {
+  margin: 0;
+  padding: 0.1rem 5px;
+}
+
+/* 🧩 Form Group Styling */
+.form-group {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  flex: 0 0 10px;
+  font-weight: normal;
+}
+
+.form-group select,
+.form-group input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* 🛎️ Amenities Section */
+.amenities-column {
+  grid-column: span 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* 🎯 Submit Button */
+.button-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* 🌙 Highlighted Nights */
+.highlighted-nights {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #0077cc;
+  margin-top: 0.5rem;
+  display: none;
+}
+
+/* ❤️ Favorites Button */
+.view-favorites-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  color: #0077cc;
+  cursor: pointer;
+  margin: 1rem 0;
+  padding: 0.2rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.view-favorites-link:hover {
+  background-color: #eef6ff;
+}
+
+/*----------------------------------------------------------------Authentication Section -------------------------*/
+/* 🔲 Modal Close Button */
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #f97316;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.close-modal:hover {
+  transform: scale(1.2);
+  color: #ea580c;
+}
+
+/* 📦 Container for Forms */
+.register-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 30px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 🔔 Alert Box */
+.alert-box {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.alert.success {
+  background-color: #dcfce7;
+  color: #166534;
+  border-left: 4px solid #22c55e;
+}
+
+.alert.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+.alert i {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+/* 🔐 Login Form */
+.form-box.login {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(135deg, #f0f4ff, #dbeafe);
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 30px 25px;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.form-box.login h2 {
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Shared Form Styles */
+.custom-login-form,
+.custom-register-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.custom-login-form .form-group,
+.custom-register-form .form-group {
+  width: 100%;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.custom-login-form label,
+.custom-register-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.custom-login-form input,
+.custom-register-form input,
+.custom-register-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 14px;
+}
+
+.custom-login-form input:focus,
+.custom-register-form input:focus,
+.custom-register-form select:focus {
+  outline: none;
+}
+
+.custom-login-form p,
+.custom-register-form p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.custom-login-form a,
+.custom-register-form a {
+  color: #1e40af;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+/* Unique Login Styles */
+.custom-login-form label {
+  color: #1e40af;
+}
+
+.custom-login-form input:focus {
+  border-color: #2563eb;
+}
+
+.custom-login-form .btn {
+  width: 50%;
+  padding: 10px;
+  background-color: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.custom-login-form .btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Unique Register Styles */
+.custom-register-form {
+  max-width: 500px;
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
+}
+
+.custom-register-form h2 {
+  color: #0a17c7;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.custom-register-form label {
+  color: #0a17c7;
+}
+
+.custom-register-form input:focus,
+.custom-register-form select:focus {
+  border-color: #f59e0b;
+}
+
+.btn-register {
+  display: block;
+  margin: 0 auto;
+  width: 60%;
+  padding: 10px;
+  background-color: #f59e0b;
+  color: #1e40af;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-register:hover {
+  background-color: #d97706;
+}
+
+/* 🎯 Dynamic Fields */
+#vendor-fields,
+#traveler-fields,
+#ride-subtype {
+  transition: all 0.3s ease;
+}
+
+/* ✨ Animation */
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+/*--------------------------------------- Section Background -----------------------------*/
+section,
+.auth-container {
+  background: url('images/kinlimitebg.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.auth-container {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+  padding: 1rem 100px;
+  z-index: 80;
+  color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/*--------------------------------------- Authentication Modal -----------------------------*/
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 420px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  transform: scale(0);
+  opacity: 0;
+  transition: 0.3s ease, transform 0.5s ease;
+}
+
+.auth-modal.show {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.auth-modal.slide {
+  height: 520px;
+}
+
+/*--------------------------------------- Form Box -----------------------------*/
+.form-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.form-box h2 {
+  font-size: 35px;
+  text-align: center;
+}
+
+.auth-modal .form-box.login,
+.auth-modal.slide .form-box.register {
+  transform: translateX(0);
+  transition: transform 0.18s ease;
+}
+
+.auth-modal.slide .form-box.login {
+  transform: translateX(-400px);
+  transition: none;
+}
+
+.auth-modal .form-box.register {
+  position: absolute;
+  transform: translateX(400px);
+}
+
+/*--------------------------------------- Input Fields -----------------------------*/
+.input-box {
+  position: relative;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px 45px 12px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.input-box input::placeholder {
+  color: #fff;
+}
+
+.input-box i {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: #fff;
+}
+
+/*--------------------------------------- Submit Button -----------------------------*/
+.btn {
+  width: 100%;
+  height: 45px;
+  background: #fff;
+  border: none;
+  border-radius: 40px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+  cursor: pointer;
+  text-align: center;
+}
+
+/*--------------------------------------- Form Links -----------------------------*/
+.form-box p {
+  font-size: 14.5px;
+  text-align: center;
+  margin: 25px 0 10px;
+}
+
+.form-box p a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 300;
+}
+
+.form-box p a:hover {
+  text-decoration: underline;
+}
+
+/*--------------------------------------- Close Button -----------------------------*/
+.close-btn-modal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45px;
+  height: 45px;
+  background: #F6320B;
+  border: none;
+  border-bottom-left-radius: 10px;
+  font-size: 35px;
+  color: #fff;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/*--------------------------------------- User Avatar & Dropdown -----------------------------*/
+.profile-box {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar-circle,
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+}
+
+.avatar-circle {
+  background-color: #0078d4;
+}
+
+.profile-box .avatar-circle {
+  background: #fff;
+  line-height: 40px;
+  text-align: center;
+  font-size: 25px;
+  color: #222;
+  font-weight: 600;
+}
+
+.user-avatar {
+  background-color: #6a1b9a;
+  font-size: 18px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 85px;
+  right: 0;
+  background-color: #fff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+  padding: 10px;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.profile-box.show .dropdown {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.profile-box .dropdown a { 
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 2px 0;
+  transition: background 0.2s ease;
+}
+
+.profile-box .dropdown a:hover {
+  background: #eee;
+}
+/*------------------------------ Alert Box ----------------------------*/
+.alert-box {
+  position: fixed;
+  top: 35px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 350px;
+  height: 70px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 0 15px;
+  z-index: 100;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(calc(-100% - 35px));
+  transition: opacity 0.5s ease;
+}
+
+.alert-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #222;
+  font-weight: 500;
+  position: relative;
+}
+
+.alert::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #0ABF30;
+  animation: progress 6s linear forwards;
+}
+.alert.error::after {
+  background: #FF0000;
+}
+
+.alert i {
+  font-size: 35px;
+  margin-right: 8px;
+  color: #0ABF30;
+}
+
+.alert.error i {
+  color: #FF0000;
+}
+
+@keyframes progress {
+  100% {
+    width: 0;
+  }
+}
+/*----------------------------Floating Banner ----------------------------*/
+/* 🌟 Hero Float Container */
+.hero-float {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* 🖼️ Background Banner Track */
+.hero-banner-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 🖼️ Floating Images */
+.floating-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.banner-track {
+  display: flex;
+  width: max-content;
+  gap: 0.5rem;
+  animation: scrollBanner 120s linear infinite;
+}
+.banner-track img {
+  width: 300px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 4px;
+  opacity: 0.3;
+  transform: scaleX(-1); /* Mirror effect */
+}
+/* 🧭 Hero Overlay */
+.hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  color: white;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
+
+/* 🖱️ Book Button */
+.hero button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background-color: #0077cc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.hero button:hover {
+  background-color: #005fa3;
+}
+
+/* 🌀 Floating Animation */
+@keyframes scrollBanner {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/*------------------------ Auth Modal ----------------------------*/
+.register-container {
+  width: 100%;
+  max-width: 500px;
+  padding: 40px 10px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Quicksand', sans-serif;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  background: transparent;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.6s ease;
+}
+
+.close-modal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+  background-color: #ccc;
+  border-radius: 30%;
+  padding: 6px 12px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.close-modal:hover {
+  background-color: #e60000;
+  color: #fff;
+}
+
+/*------------------------ Hotel Gallery ----------------------------*/
+.booking-container,
+.gallery-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  overflow: visible;
+}
+
+.hotel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.hotel-tile {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel-header img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.hotel-header h3 {
+  margin: 0.5rem 1rem 0;
+  font-size: 1.25rem;
+}
+
+.hotel-city {
+  margin: 0 1rem 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.room-details,
+.hotel-actions {
+  padding: 1rem;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.room-image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.room-properties {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.room-properties li {
+  margin-bottom: 0.25rem;
+}
+
+.book-btn {
+  background-color: #0077cc;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.book-btn:hover {
+  background-color: #005fa3;
+}
+
+/*---------------------------- Image Gallery ---------------------------*/
+.image-gallery {
+  padding: 2rem;
+  background: #fff;
+  text-align: center;
+}
+
+.image-gallery h2 {
+  margin-bottom: 1rem;
+  color: #0077b6;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  background: #f9f9f9;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-item p {
+  padding: 0.5rem;
+  font-weight: bold;
+}
+
+/*-------------------------- Floating Book Now Button ---------------------------*/
+button,
+.hotel-image button {
+  background-color: #FE9900;
+  color: white;
+  border: 2px solid #fff;
+  padding: 0.4rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 150px;
+  max-width: 100%;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+button:hover,
+.hotel-image button:hover {
+  background-color: #0623FA;
+}
+
+/*------------------------------ Spinner ---------------------------*/
+.spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem 0;
+  color: #0077cc;
+  font-size: 1rem;
+}
+
+.spinner-icon {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #ccc;
+  border-top: 4px solid #0077cc;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+/*--------------------------- Hotel Listing ---------------------------*/
+.hotel-list-section {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hotel-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.hotel-image {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hotel-image img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.hotel-rating {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+  color: #ffb703;
+}
+
+.hotel-details {
+  flex: 2 1 500px;
+}
+
+.hotel-details h3 {
+  font-size: 1.5rem;
+  color: #023e8a;
+  margin-bottom: 0.5rem;
+}
+
+.hotel-details p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.hotel-details ul {
+  list-style: none;
+  padding: 0;
+}
+
+.hotel-details ul li {
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+}
+
+/*--------------------------- Flight Search ---------------------------*/
+#flight-search {
+  position: relative;
+  padding: 2rem;
+  max-width: 800px;
+  margin: 2rem auto;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+}
+
+#flight-search::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('images/congoairwaysburner.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+#flight-search h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: #0077b6;
+}
+
+#flight-search-form {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 2.5rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/*--------------------------- Form Layout ---------------------------*/
+.form-row,
+.multi-city-row {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-row {
+  grid-template-columns: 1fr 1fr;
+}
+
+.multi-city-row {
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+select,
+input[type="date"],
+input[type="time"],
+input[type="text"] {
+  width: 90%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+#travel-class {
+  width: 30%;
+}
+
+button[type="submit"] {
+  align-self: center;
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #023e8a;
+}
+
+/*--------------------------- Responsive ---------------------------*/
+@media (max-width: 600px) {
+  .form-row,
+  .multi-city-row {
+    grid-template-columns: 1fr;
+  }
+
+  #flight-search {
+    padding: 1rem;
+  }
+
+  button[type="submit"] {
+    width: 50%;
+  }
+}
+
+/*---------------------------booking flight section end -------------------------------------*/
+
+
+/*--------------------------- Booking Ride Section ---------------------------*/
+.ride-form-wrapper {
+  position: relative;
+  background-image: url('images/mlkpbus1.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 1rem;
+  width: 100%;
+  height: 100%;
+  max-width: 900px;
+  margin: 1rem auto;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+#ride-search {
+  background-color: #f9f9f9;
+  padding: 2rem;
+  max-width: 900px;
+  margin: 2rem auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#ride-search h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: #0077b6;
+}
+
+#ride-search-form {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Form Layout */
+.form-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.form-group label {
+  flex: 0 0 150px;
+  font-weight: bold;
+}
+
+.form-group select,
+.form-group input,
+#travel-class {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+#travel-class {
+  width: 40%;
+}
+
+/* Grid Rows */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.multi-city-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.multi-city-row label {
+  grid-column: span 3;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+/* Submit Button */
+button[type="submit"] {
+  align-self: center;
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #023e8a;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .form-row,
+  .multi-city-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-group label {
+    flex: none;
+    margin-bottom: 0.3rem;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+  }
+
+  #ride-search {
+    padding: 1rem;
+  }
+}
+
+/*--------------------------- Footer ---------------------------*/
+footer {
+	background-color: #808080/*#f3f4f6*/;
+	color: white;
+	padding: 2rem 1rem;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-column h4 {
+  margin-bottom: 0.5rem;
+  color: #00b4d8;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-column a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+	background-color: #333;
+	text-align: center;
+	margin-top: 2rem;
+	font-size: 0.9rem;
+	color: #ccc;
+}
+
+

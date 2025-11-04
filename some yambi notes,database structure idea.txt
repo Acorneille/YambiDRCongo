@@ -1,0 +1,8 @@
+database structure idea
+
+Since i am building an OTA, which has the main admin dashboard yambiadmin.php  that will see the request, that will create vendors, will see the vendors list, all the booking , and create the support dashboard for vendors support , customer support: all the booking from the user , all the request from the vendors , all the support agent list and their status , see all the cases from both the vendors and the customers, the support service dashboard to assist customer and the vendor at the same time , and then the travel and tours agency website page where the vendors will list all the service and the user can book all the service , the user will raise support request , and the support team should receive his support request and assist , the vendors should raise a support request and the support team should assist , how can i structure my backend database ?
+
+Vendor creation either from the admin or from the vendor landing page 
+Vendor name , vendor email, vendor phone number 
+Business name , business phone number , Assign subscription 
+Temporary password 
